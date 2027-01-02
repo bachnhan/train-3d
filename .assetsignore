@@ -1,0 +1,16 @@
+.git
+.github
+.wrangler
+.gitignore
+.DS_Store
+docs
+scripts
+node_modules
+wrangler.jsonc
+package.json
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE
+NOTICE.md
+README.md
+SECURITY.md

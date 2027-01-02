@@ -1,0 +1,12 @@
+{
+  "name": "nhan-train-3d",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "train.bachnhan.com", "custom_domain": true }
+  ]
+}

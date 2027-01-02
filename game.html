@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tokyo 3D Railway Game — Native OpenStreetMap Yamanote Loop (1P / 2P Pass &amp; Play)</title>
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Play the Tokyo 3D Railway Board Game on native OpenStreetMap vector buildings. Roll tactile dice, trade regional cargo, and race along the JR Yamanote Line in Solo or 2-Player Local Pass &amp; Play.">
+  <meta name="keywords" content="tokyo railway game, yamanote line 3d, openstreetmap 3d game, tokyo train simulator, pass and play board game, webgl train diorama, threejs railway, jr east commuter, maplibre 3d buildings">
+  <meta name="author" content="Bach Nhan">
+  <meta name="publisher" content="Tokyo 3D">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://train.bachnhan.com/game.html">
+
+  <!-- Mobile PWA & Web App Capabilities -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tokyo 3D Game">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://train.bachnhan.com/game.html">
+  <meta property="og:title" content="Tokyo 3D Railway Game — Native OpenStreetMap Yamanote Loop">
+  <meta property="og:description" content="Interactive 3D Tokyo Railway Board Game on native OpenStreetMap 3D buildings. Play Solo or 2-Player Local Pass &amp; Play along the 30-station JR Yamanote Line.">
+  <meta property="og:site_name" content="Tokyo 3D">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://train.bachnhan.com/assets/tokyo-train-emblem.jpg">
+  <meta property="og:image:secure_url" content="https://train.bachnhan.com/assets/tokyo-train-emblem.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Tokyo 3D Railway Game — 3D commuter train navigating elevated OpenStreetMap viaduct">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@train3d">
+  <meta name="twitter:creator" content="@bachnhan">
+  <meta name="twitter:title" content="Tokyo 3D Railway Game — Native OpenStreetMap Yamanote Loop">
+  <meta name="twitter:description" content="Interactive 3D Tokyo Railway Board Game on native OpenStreetMap 3D buildings. Play Solo or 2-Player Local Pass &amp; Play along the 30-station JR Yamanote Line.">
+  <meta name="twitter:image" content="https://train.bachnhan.com/assets/tokyo-train-emblem.jpg">
+  <meta name="twitter:image:alt" content="Tokyo 3D Railway Game — 3D commuter train navigating elevated OpenStreetMap viaduct">
+
+  <!-- Structured Data: Schema.org VideoGame & SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["VideoGame", "SoftwareApplication"],
+        "@id": "https://train.bachnhan.com/game.html#game",
+        "name": "Tokyo 3D Railway Game",
+        "alternateName": "東京3D鉄道ゲーム — 山手線ループ",
+        "url": "https://train.bachnhan.com/game.html",
+        "description": "Interactive procedural Web3D board game built on native OpenStreetMap vector buildings and Three.js elevated viaduct tracks, featuring 1-Player Solo and 2-Player Local Pass & Play modes.",
+        "genre": ["Board Game", "Simulation", "Strategy", "Railway", "3D WebGL"],
+        "gamePlatform": ["Web Browser", "WebGL 2", "HTML5"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": ["ja", "en"],
+        "image": "https://train.bachnhan.com/assets/tokyo-train-emblem.jpg",
+        "numberOfPlayers": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2
+        },
+        "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
+        "author": {
+          "@type": "Person",
+          "name": "Bach Nhan",
+          "url": "https://bachnhan.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tokyo 3D",
+          "url": "https://train.bachnhan.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://train.bachnhan.com/game.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tokyo 3D",
+            "item": "https://train.bachnhan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Railway Game",
+            "item": "https://train.bachnhan.com/game.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- MapLibre GL JS v4 -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Three.js r125 -->
+  <script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+
+  <!-- Game Stylesheet -->
+  <link rel="stylesheet" href="css/osm-train-game.css?v=138">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "./src/osm-game/yamanote-data.js": "./src/osm-game/yamanote-data.js?v=137",
+        "./src/osm-game/map-layer-three.js": "./src/osm-game/map-layer-three.js?v=137",
+        "./src/osm-game/game-audio.js": "./src/osm-game/game-audio.js?v=137",
+        "./src/osm-game/game-engine.js": "./src/osm-game/game-engine.js?v=137",
+        "./src/osm-game/game-ui.js": "./src/osm-game/game-ui.js?v=137"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- MapLibre GL Map (OSM 3D Extruded Buildings & Three.js 3D Railway Layer) -->
+  <div id="map"></div>
+
+  <!-- Interactive 2D Game HUD -->
+  <div id="game-hud"></div>
+
+  <!-- Game Entrypoint Module -->
+  <script type="module" src="./src/osm-game/game-ui.js?v=137"></script>
+</body>
+</html>
